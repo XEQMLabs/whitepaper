@@ -1,12 +1,12 @@
 # EXIOM for Financial Institutions and Regulated Businesses
 ## Financial Privacy, Selective Disclosure and Auditability
-### XEQM Labs | Draft v0.2 | December 31, 2026
+### XEQM Labs | Public Discussion Draft v0.3 | December 31, 2026
 
-> **For review.** Both pilots are proposals. The cases and financial assumptions are fictional. Neither pilot has run. This paper makes no claim of regulatory approval, audit assurance or production readiness.
+> **Invitation for industry review.** Both pilots are proposals. Neither has run. The cases and financial assumptions are fictional. This paper makes no claim of regulatory approval, audit assurance or production readiness.
 
-On March 12, a fund administrator accepts a provider's confirmation of an investor's eligibility. On March 13, the provider withdraws it. At year-end, the provider's service is offline. **Can the fund show what it knew, which decisions were affected and what it did next?**
+On March 12, a broker confirms an investor's eligibility to a fund administrator. On March 13, the broker withdraws that confirmation. The original signature still checks out. **If the correction never reaches the fund, how would anyone know?**
 
-The reviewer needs the original decision, the correction and the fund's response. How much of the investor's financial history must the fund copy into its systems to provide that evidence?
+At year-end, the service is offline. A reviewer needs to reconstruct what the fund knew, which decisions were affected and what it did next. How much of the investor's financial history must the fund copy to answer those questions?
 
 We propose starting with one fund administrator, one offering and one authorized provider. The provider examines the documents. The administrator evaluates a signed conclusion under the fund's rules. The fund keeps the evidence needed to explain its decision and continues to settle through its bank.
 
@@ -16,35 +16,41 @@ The second pilot asks a separate question. A manufacturer supplies ten genuine p
 
 Both proposals build on existing interfaces and records held by the business. Neither needs a network-wide viewing key, a central archive of business transactions or changes to network consensus. An institution can evaluate verification independently of any decision to make payments in XEQM.
 
+### Questions for readers
+
+Fund administrators, where does direct verification still cost you time? Auditors, what would reveal a missing correction? Compliance teams, what records would you need at the time of sale? Please share only hypothetical examples and keep customer and transaction details private.
+
 *This companion expands on the [community Q&A](https://github.com/XEQMLabs/announcements/blob/main/XEQM_Financial_Privacy_QA.md) and the [EXIOM Tokenomics Whitepaper](./README.md).*
 
 ---
 
 ## 1. When would EXIOM justify its cost?
 
-A fund administrator might handle hundreds of eligibility checks for one offering. A provider can already issue written confirmations. The business case for EXIOM depends on how much work remains after the administrator receives them. Staff must match each confirmation to an applicant, apply the right rule, manage exceptions and find every affected case when evidence changes.
+A broker's letter may already keep financial statements out of the fund's files. Give the direct process and EXIOM the same automated matching, rule versions, correction notices and archive. Measure the difference each service makes, including any additional recipients of the result.
 
 ### Compare the same cases three ways
 
 | Approach | What the administrator does | What would justify it |
 |---|---|---|
-| Direct confirmation | Check the provider's confirmation and maintain the case in the existing system. | Use this as the baseline. Keep it if it meets the fund's needs at lower cost and risk. |
-| EXIOM policy verification | Check a signed result against a versioned rule and save the outcome with the fund's evidence. | Fewer document recipients, less manual work or faster correction and review. |
+| Direct confirmation | Match the broker's letter to the case and apply the rule in the existing system. | Use this as the baseline. Keep it if it meets the fund's needs at lower cost and risk. |
+| EXIOM policy verification | Check a signed result against a versioned rule and save the outcome with the fund's evidence. | Less exposure, fewer errors or faster correction and review after accounting for existing automation. |
 | Additional Oracle attestation | For a supported fact, verify what a committee signed and compare it with direct verification. | A distinct check or a measurable reduction in the work of reconciling results across parties. |
 
 ### A break-even calculation
 
-Assume 1,000 completed cases a month and a staff cost of USD 60 per hour. If the current process takes 18 staff minutes per case and a proposed process takes 12, the difference is 100 staff hours, or **USD 6,000 per month**. This is the maximum additional monthly cost that the time saving alone would cover.
+Suppose the automated direct process takes 18 minutes per case and the EXIOM path takes 12. At USD 60 per staff hour, that saves up to USD 6 per case. If all additional costs are fixed at USD 4,500 a month, using every saved hour gives a break-even volume of 750 cases.
 
-Suppose all additional costs total USD 4,500 a month, regardless of volume, and the business can use every hour it saves. At USD 6 saved per case, the break-even volume is 750 cases. These figures illustrate the calculation. Actual costs and savings remain to be measured.
-
-| Cases per month | Value of time saved | Additional cost | Net monthly benefit |
+| Cases per month | Hours put to use | Value of staff time | Net monthly benefit |
 |---:|---:|---:|---:|
-| 500 | $3,000 | $4,500 | -$1,500 |
-| 750 | $4,500 | $4,500 | $0 |
-| 1,000 | $6,000 | $4,500 | +$1,500 |
+| 500 | 50 | $3,000 | -$1,500 |
+| 750 | 75 | $4,500 | $0 |
+| 1,000 | 100 | $6,000 | +$1,500 |
+| 1,000 | 75 | $4,500 | $0 |
+| 1,000 | 50 | $3,000 | -$1,500 |
 
-Include integration spread over its useful life, provider charges, reviews, training, exceptions, support, downtime and any XEQM acquisition or custody costs. Distinguish staff time available for other work from cash savings. Measure privacy and accuracy separately. A lower cost cannot excuse an incorrect approval or a disclosure outside the agreed scope.
+**At 1,000 cases, 90 seconds can erase the gain.** If the existing system saves another 90 seconds per case at no extra cost, the remaining 4.5 minutes cover the added cost exactly. Faster corrections may still justify the service. Agree on that measure before testing.
+
+Report usable staff capacity separately from cash savings. Include integration, service fees, training, exceptions, downtime, support and XEQM acquisition or custody. Measure errors and exposure separately. Savings cannot justify an incorrect approval or unauthorized disclosure.
 
 ---
 
@@ -64,7 +70,7 @@ EXIOM is a network and developer platform. XEQM is its native coin. The platform
 
 Two applications could check the same signed policy. If every operator relies on one provider, all can agree on an incorrect fact. Before relying on a committee, obtain dated evidence of who controls the signing keys, what sources operators consult, what infrastructure they share and who can change membership or policy. The historical operator figures in Section 10 of the tokenomics paper need a current assessment.
 
-**Proposed capabilities.** An investor-specific committee conclusion, an offline decision archive and scoped monthly reporting all require further work. The linked examples document interfaces. Before relying on a service, record the version tested and demonstrate the entire process from source evidence through verification, correction and retrieval.
+**What remains to be demonstrated.** A credential derived from an existing verification record carries no assurance that operators examined the underlying documents. In the proposed fund pilot, the broker examines them. A committee attestation for this offering, offline review and scoped monthly reports still need end-to-end testing. Record the versions tested and follow each case through correction and retrieval.
 
 ---
 
@@ -78,12 +84,12 @@ Assume the offering relies on Rule 506(c) of Regulation D. All purchasers must b
 
 For this exercise the issuer chooses one optional verification method. Provider P is a registered broker-dealer. Its written confirmation states that it took reasonable steps within the prior three months to verify the purchaser's status and determined that the purchaser was accredited. The issuer checks P's authority and investigates contrary evidence. The method assumes the issuer has no knowledge that the purchaser is unaccredited. [17 CFR 230.506(c)(2)(ii)(C)](https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/pdf/CFR-2025-title17-vol3-sec230-506.pdf#page=2)
 
-The issuer retains the actual confirmation. A software result saying “threshold met” leaves three questions open. Who performed the check, under what authority and when? Securities counsel must assess the offering and the sufficiency of the evidence before live use.
+**When does eligibility matter?** Under [Rule 501(a)](https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/pdf/CFR-2025-title17-vol3-sec230-501.pdf#page=1), at the time of sale the purchaser must fall within a qualifying category or the issuer must reasonably believe the purchaser does. Document the verification steps separately. Counsel should identify the sale event under the offering terms and assess the evidence before live use. Do not infer the sale date from a bank transfer or software expiry alone.
 
 ### How the proposed check works
 
 1. **Open the case.** The administrator links a fresh request reference to the applicant, fund, offering, intended recipient and purpose in its private records. It records the rule version and expiry.
-2. **Obtain the evidence.** P examines the financial documents and sends the confirmation to the issuer. For the proposed EXIOM check, P supplies only a signed conclusion, the case reference and necessary verification fields.
+2. **Obtain the evidence.** P examines the documents. The issuer retains P's written confirmation. For the proposed EXIOM check, P supplies only a signed conclusion, the case reference and necessary verification fields.
 3. **Evaluate the result.** Match applicant and recipient, authenticate the source and check rule version, dates, revocation and prior use. Record which checks the service made and which the fund performed. A successful API response can contain a negative outcome.
 4. **Decide and retain.** Consume the request once. Record the eligibility result separately from the final admission decision. The issuer completes any other required checks, records the responsible reviewer and preserves the evidence under its own control.
 
@@ -93,9 +99,9 @@ The issuer retains the actual confirmation. A software result saying “threshol
 
 ## 4. Reconstructing a decision after a correction
 
-The administrator links two records. The fund's private file holds the applicant's identity, written confirmation and decision history. A narrower verification record holds the case reference, source, policy version, times and result. Access to one record should never automatically grant access to the other.
+Keep two files under separate access controls. The fund holds the identity, confirmation and decisions. The verification record holds a private case reference, source, policy version, times and result.
 
-### Case R-2048, Fund A, Offering 7
+### Case R-2048. A subscription on hold
 
 | Time in UTC | Event | Evidence to preserve |
 |---|---|---|
@@ -103,15 +109,17 @@ The administrator links two records. The fund's private file holds the applicant
 | March 13, 09:00 | P reports a source error effective March 11. The administrator blocks reuse and opens a review of affected cases. | Signed correction, original reference, effective and receipt times, scope of the error, affected decisions, notices, acknowledgments and resolution owner. |
 | December 31 | A reviewer reconstructs both events while the provider and EXIOM are offline. | Archived evidence and verification instructions, the original decision, the correction, actions taken, closure approval and unresolved questions. |
 
-The March 15 expiry is a fictional operating rule. The provider's verification date and the applicable legal time limit are separate facts.
+### Case R-2049. A sale before the correction
 
-### The date of the change matters
+The same source error affects a second applicant. Assume counsel identifies the issuer's acceptance at 16:00 UTC on March 12 as the sale in this case. The issuer records the verification steps, why it believed the buyer qualified, any contrary information and who approved the sale. The March 15 expiry is a software deadline.
 
-If the source error existed on March 11, the reviewer asks whether the March 12 conclusion was supportable. Repeat the case with an investor who qualified on March 12 and whose circumstances genuinely changed on March 13. Both cases can show the same current status. The historical conclusions and required remedies may differ.
+On March 13, compliance traces the affected batch across pending and completed cases. The issuer preserves both decisions, records counsel's assessment of each sale and assigns an owner for any notices, corrective action, appeal and closure. Repeat with an investor who qualified at sale but whose circumstances changed the next day. The same current status can call for different responses.
 
-Preserve the original result alongside the correction. Search every case tied to the affected source, evidence batch and policy period. Include completed subscriptions. The issuer's compliance owner determines which decisions need reconsideration, what to communicate and when to involve counsel. A named reviewer records any appeal and the final resolution.
+### What if the March 13 notice never arrived?
 
-> **Offline acceptance test.** A reviewer must be able to explain what the issuer knew, when it learned more and how it responded. If the archive lacks reliable evidence of status at decision time, record that limitation. Today's status cannot fill the gap.
+Before the offline review, the reviewer obtains a dated register directly from P listing notices issued to Fund A through an agreed cutoff. Keep it separate from the case export. Use fund-specific references so other clients' records stay with P. Match each notice to a receipt, the affected decisions and the actions taken.
+
+> **Offline test.** Remove the March 13 notice from the fund's file. The reviewer should find the gap using P's register and open an investigation. Repeat without a reliable register or equivalent evidence. Identify any period for which completeness cannot be established. A match cannot reveal an error P never recorded.
 
 ---
 
@@ -119,7 +127,7 @@ Preserve the original result alongside the correction. Search every case tied to
 
 The most consequential privacy decision happens before the first upload. If a credential issuer submits five claim values to the current credential service, the service stores all five. The issuer can later disclose one to the fund. The other four remain in storage.
 
-**For the fund pilot, minimize data at the source.** Have P examine the statements and send the narrow conclusion to EXIOM. Test the actual requests, responses, logs, support tools and backups against the following proposed boundaries.
+**For the fund pilot, minimize data at the source.** Use policy verification with P's narrow conclusion. Keep the underlying statements with P and exclude them from credential issuance. Test the actual requests, responses, logs, support tools and backups against the following proposed boundaries.
 
 | Participant | Needed for the task | What to check |
 |---|---|---|
@@ -258,11 +266,13 @@ A fund needs to know whom it can call, what the service promises and what it can
 
 ### Separate settlement from access costs
 
-Fund A would continue accepting subscriptions and paying redemptions through its bank. If EXIOM access requires XEQM, identify who procures the coin, the permitted funding route, custody and key controls, price exposure, accounting treatment and who absorbs conversion costs. Confirm what a lapsed service plan does to new checks, status queries and older evidence. No fiat billing option is assumed.
+Fund A would settle subscriptions and redemptions through its bank. The [platform access model](./README.md#6-xeqm-as-a-utility-coin) allows free development and uses XEQM for production access. For costing, assume the administrator purchases access. Confirm who can lawfully acquire and hold XEQM, control keys, account for price changes and bear conversion costs. Whether the fund can avoid holding XEQM remains open.
+
+Obtain written terms for billing and for access to new checks, status queries and past evidence after a lapse. The proposal assumes no fiat billing option.
 
 ### Rehearse a service exit
 
-The institution should retain an authorized archive of the evidence, historic policy text, provider authority, verification instructions, relevant public verification keys, status records and correction history. Keep the archive under controls independent of the live dashboard. During a rehearsal, disable access to the service, restore the archive and have a separate reviewer reconstruct R-2048.
+Independently of the live dashboard, archive the evidence, policy text, provider authority, verification instructions, historical public verification keys, status and correction history. Disable both services, restore the archive and have a separate reviewer reconstruct R-2048 and R-2049 against P's register.
 
 Record any step that still needs a provider, the time to complete the review and any evidence that cannot be recovered. Agree an alternative source or a hold procedure before proceeding. An archive of historical status cannot establish current eligibility for a new transaction.
 
@@ -274,14 +284,17 @@ Use fictional identities, synthetic transfers and isolated systems. The sponsori
 
 ### Pilot A. Eligibility and correction
 
-Run the same cases through the direct and EXIOM paths. Add a committee comparison only for a statement demonstrated end to end. Record exclusions and failures as well as successful decisions.
+Use identical cases and automation. Add the committee only for a statement it can demonstrably verify. Test false approvals and unnecessary holds. Report exclusions and failures.
 
-| Measure | Proposed acceptance test |
+| Test | Expected result |
 |---|---|
-| Decision accuracy | Zero automatic approvals for expired, revoked, reused, mismatched or unavailable evidence. Every valid result completes only its intended check. |
-| Privacy | No raw statements reach EXIOM or operators. No unauthorized recipient gets a record. Count document recipients in each path. |
-| Corrections and exit | Find every seeded affected case. Reconstruct the original decision and correction offline within an agreed time. Record any missing evidence. |
-| Business value | Compare cost per completed case, staff time, exception rates, document exposure and correction time. Require a pre-agreed benefit over direct confirmation. |
+| Current, positive evidence | Complete only the intended check. Count false holds and delays. |
+| Authentic negative result | Refer for authorized review and preserve the reason. An API call can succeed even when the applicant fails a check. |
+| Missing or unusable evidence | Hold the case if evidence is expired, revoked, reused, contradictory, mismatched or unavailable. Zero automatic approvals. |
+| Swapped confirmations | Exchange two genuine confirmations between applicants. Catch both mismatches before either case advances. |
+| Privacy | No raw statements reach EXIOM or operators. Count recipients of documents and conclusions. Check for unauthorized access. |
+| Correction and exit | Identify every affected case and reconstruct both decisions offline within the agreed time. Detect the omitted notice. Without a reliable comparison, withhold the completeness conclusion. |
+| Business value | Require an agreed gain over direct confirmation. Compare total cost per case, errors, exposure, staff time and correction time. |
 
 ### Pilot B. Two independent tests of the books
 
@@ -297,6 +310,10 @@ Publish the synthetic method, case counts, failures, costs and remaining gaps. B
 ## Appendix A. Regulatory boundaries by activity
 
 **Reference date December 31, 2026.** These examples identify questions for qualified counsel. They do not classify XEQM, establish a right to operate or determine the outcome of either pilot. Recheck the rules for the exact entity, activity, customer and location before live use.
+
+### United States
+
+**Investor records.** Provider P is a registered broker-dealer. Determine which customer records and service relationships fall under Regulation S-P. Map each party's responsibilities for safeguards, disposal, service provider oversight and incident response. Identify who must assess and provide any required notices. Evaluate the fund, administrator and EXIOM separately. [SEC guide to Regulation S-P](https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf#page=2)
 
 ### European Union
 
