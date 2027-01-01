@@ -2,6 +2,8 @@
 ## Tokenomics Whitepaper
 ### Draft v12 | 09/27/2026
 
+**Companion paper** · [EXIOM for Financial Institutions and Regulated Businesses](./exiom-for-financial-institutions-and-regulated-businesses.md) · [Public Discussion Draft v0.3 (PDF)](./EXIOM-Financial-Institutions-Draft-v0.3.pdf)
+
 ---
 
 ## What Is Live Today vs. What Is Planned
@@ -39,7 +41,7 @@ XEQM is a native Layer 1 coin, not tokenized on any other chain, not an ERC-20 o
 
 **EXIOM Coin Swap.** A commercial product enabling projects to migrate their holder community from a legacy chain to a new chain with full cryptographic auditability. The pilot was the migration of XEQ holders to XEQM on the EXIOM mainnet, running for 35 days with every submission processed through a cryptographically verified ledger bearing a public SHA256 fingerprint. The product is available to other projects requiring a verifiable chain migration.
 
-**EXIOM Oracle.** Live on mainnet. The platform's first oracle product: a committee of XEQM service-node operators — each running a lightweight oracle sidecar — that produces BLS-aggregate, EIP-712 signed compliance attestations (for example, that an address is eligible for a given jurisdiction) which applications consume through the developer API. It is deployed on Robinhood Chain (chainId 4663) and runs a 12-member operator committee as of September 28, 2026. Running the sidecar is how a service-node operator earns additional, usage-based revenue on top of block rewards.
+**EXIOM Oracle.** Live on Robinhood Chain mainnet (chainId 4663). XEQM service-node operators run a lightweight sidecar to sign shared statements, such as the versioned list of permitted jurisdictions. The platform separately signs an address claim after checking the jurisdiction supplied by an approved integrator against that list. [Section 10](#10-exiom-oracle) explains what each signature establishes and how operators participate.
 
 **EXIOM Developer API.** Live in beta. A structured API exposing the platform's compliance and verification capabilities — signed compliance claims and a verification engine (signed-claims, TLSNotary, and zero-knowledge mechanisms) — with self-serve access (a DID plus API key), an OpenAPI 3.1 specification, webhooks, and idempotent requests. Developers build for free on a generous monthly allowance and pay for production usage in XEQM, consumed per call. Phase 2, active.
 
@@ -295,16 +297,22 @@ Phase 3 introduces a formal proposal and comment process. Phase 6 introduces wei
 
 ### The first live oracle: EXIOM Oracle
 
-The platform's first oracle product is live on mainnet. The EXIOM Oracle is a committee of XEQM service-node operators — each running a lightweight oracle sidecar alongside their node — that collectively produce BLS-aggregate, EIP-712 signed attestations about compliance facts, most directly whether a given address is eligible for a given jurisdiction. Applications consume these attestations through the developer API and can submit the signed result on-chain. The committee is deployed on Robinhood Chain (chainId 4663) and runs a 12-member operator committee as of September 28, 2026, with a two-thirds (8-of-12) signing threshold.
+The EXIOM Oracle is live on Robinhood Chain mainnet (chainId 4663). As of September 28, 2026, the committee had 12 registered members and a two-thirds signing threshold (8 of 12). Each operator runs a lightweight sidecar alongside a service node.
 
-**Security model: registered set versus threshold.** The EXIOM Oracle does not sample a per-round committee. Because a BLS aggregate costs the gate the same to verify whether eight members or eight hundred signed, every registered member signs every round; sampling a subset would buy nothing and would reintroduce the risk that an unlucky draw happens to hold enough colluding members to forge. Security therefore reduces to two properties of the registered member set of size N, at the two-thirds threshold k = ceil(2N/3) the gate enforces:
+**What the committee signs.** In the jurisdiction example, operators sign the shared list of permitted jurisdictions and its version, encoded as a jurisdiction mask and version number. The gate verifies an aggregate BLS signature. This tells an application which jurisdictions the policy permits. An applicant's residence is a separate question.
+
+**What the platform signs.** An approved integrator supplies an address and jurisdiction. The platform checks that jurisdiction against the current list and signs an EIP-712 claim for the address. An application can submit the [platform-signed claim](https://github.com/XEQMLabs/exiom-samples/tree/5b859aa2beace2f4e1a128bfeeb4b98d245a8041/typescript/kyc-gate) on-chain. The relying institution still needs evidence linking the applicant to the address and jurisdiction.
+
+**Proposed institutional use.** In [EXIOM for Financial Institutions and Regulated Businesses](./exiom-for-financial-institutions-and-regulated-businesses.md), an authorized provider would review an investor's documents and the issuer would decide whether to admit the investor. A committee attestation for that offering would require separate testing. The example assumes bank settlement for the fund and payment in XEQM by the administrator for production access. Commercial terms remain open. The companion also proposes a separate audit exercise using wallet proofs. Neither pilot has run.
+
+**Registered members and signing threshold.** For the jurisdiction mask, all registered members can participate in each round. A mask update requires a valid aggregate signature from at least the threshold number of members. With N registered members and a threshold of k = ceil(2N/3), two properties of the registered set matter.
 
 - **Forgery** requires an adversary to control at least k registered members — a collusion, and therefore a question of **operator** concentration.
 - **Halt** (a liveness failure) requires at least N - k + 1 = floor(N/3) + 1 registered members to go dark at once — a correlated outage, and therefore a question of **infrastructure** concentration.
 
 These are the two Nakamoto coefficients, and they are properties of the registered set, not of the wider service-node fleet: the fleet's distribution bounds consensus, while the oracle's forgery and liveness resistance depend only on who holds the registered seats.
 
-**Present realization.** As of September 28, 2026 the registered members are all operated by the project operator, so the oracle's operator coefficient is 1: today its forgery resistance rests on trust in a single operator, not on distributed cryptography. This is the honest starting state. The security model is k-of-N across independent operators; the realization hardens as independents enroll, which is the purpose of onboarding additional service-node operators as sidecar members. Node count alone does not help — additional members raise both coefficients only insofar as they are independent operators on distinct facilities.
+**Historical snapshot.** On September 28, 2026, the project operator controlled all registered members, giving an operator coefficient of 1. Before relying on a committee result, obtain a dated assessment of current key control, shared infrastructure, evidence sources and authority to change membership or policy. Even independent operators can agree on an incorrect fact if they all rely on the same source.
 
 **How diversity is enforced.** Because there is no per-round selection, diversity is decided at **admission**: a member is registered only if it keeps every operator's share below k and every facility's share at or below floor(N/3), and k is raised to track ceil(2N/3) as the set grows. The registered set's concentration is monitored continuously and published as a forgery margin (k minus the largest operator's share) and a liveness margin (floor(N/3) + 1 minus the largest facility's share); a non-positive margin is an alarm. The facility signal is ASN and uptime-proof arrival-timing today, sharpened at HF23 to Lokinet routing proximity, which detects physical co-location even across distinct ASNs. Those distribution facts are themselves attestable through the oracle's typed-fact interface, so the concentration metric is a committee-signed value rather than the output of a single trusted script.
 
