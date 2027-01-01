@@ -2,6 +2,8 @@
 ## Tokenomics Whitepaper
 ### Draft v12 | 09/27/2026
 
+**Companion paper** · [EXIOM for Financial Institutions and Regulated Businesses](./exiom-for-financial-institutions-and-regulated-businesses.md) · [Public Discussion Draft v0.3 (PDF)](./EXIOM-Financial-Institutions-Draft-v0.3.pdf)
+
 ---
 
 ## What Is Live Today vs. What Is Planned
